@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ROBIN Gaming Sensitivity Tool</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: radial-gradient(circle, #001a33, #000814);
+      color: white;
+      text-align: center;
+    }
+
+    /* WELCOME */
+    #welcome {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #00c3ff;
+      text-shadow: 0 0 10px #00c3ff;
+      font-size: 28px;
+    }
+
+    p {
+      color: #a0d8ff;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00c3ff, #0066ff);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* APP */
+    #app {
+      display: none;
+      padding: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+      outline: none;
+    }
+
+    .suggest-box {
+      width: 80%;
+      margin: auto;
+      background: #002b4d;
+      border-radius: 10px;
+      max-height: 140px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .item {
+      padding: 10px;
+      border-bottom: 1px solid #003a66;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      background: #00c3ff;
+      color: black;
+    }
+
+    .panel {
+      width: 85%;
+      margin: 15px auto;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(0,195,255,0.08);
+      box-shadow: 0 0 10px #00c3ff33;
+    }
+
+    .title {
+      color: #00c3ff;
+      font-weight: bold;
+    }
+
+    .smallbtn {
+      padding: 10px;
+      margin: 6px;
+      border-radius: 8px;
+      border: none;
+      background: #0066ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome">
+  <h1>🎮 ROBIN GAMING TOOL</h1>
+  <p>Best Sensitivity Generator for Headshot Players</p>
+  <button class="btn" onclick="openApp()">🚀 Go to Generator</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <h2 style="color:#00c3ff">Sensitivity Generator</h2>
+
+  <input id="device" oninput="showSuggestions()" placeholder="Search your device...">
+
+  <div id="suggest" class="suggest-box"></div>
+
+  <br>
+
+  <button class="smallbtn" onclick="generateFree()">Free Generate</button>
+  <button class="smallbtn" onclick="premium()">Premium Generate</button>
+  <button class="smallbtn" onclick="buyKey()">Buy Key</button>
+
+  <div class="panel" id="output"></div>
+
+</div>
+
+<script>
+
+/* DEVICE LIST */
+const phones = [
+  "Samsung A10","Samsung A12","Samsung A23","Samsung S10",
+  "Infinix Hot 10","Infinix Note 12",
+  "Tecno Spark 7","Tecno Camon 17",
+  "Redmi Note 10","Redmi Note 11",
+
+  "iPhone 6","iPhone 6s","iPhone 7","iPhone 8",
+  "iPhone X","iPhone XR","iPhone XS",
+  "iPhone 11","iPhone 12","iPhone 13",
+  "iPhone 14","iPhone 15"
+];
+
+/* OPEN APP + MUSIC FIX */
+function openApp() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  let music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+  music.currentTime = 0;
+
+  let playPromise = music.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      console.log("Tap required to play music");
+    });
+  }
+}
+
+/* SEARCH */
+function showSuggestions() {
+  let val = document.getElementById("device").value.toLowerCase();
+  let box = document.getElementById("suggest");
+
+  box.innerHTML = "";
+  if (!val) return;
+
+  phones.filter(p => p.toLowerCase().includes(val))
+  .forEach(p => {
+    let div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = p;
+
+    div.onclick = () => {
+      document.getElementById("device").value = p;
+      box.innerHTML = "";
+    };
+
+    box.appendChild(div);
+  });
+}
+
+/* FREE */
+function generateFree() {
+  let d = document.getElementById("device").value;
+  if (!d) return alert("Enter device");
+
+  document.getElementById("output").innerHTML =
+    "<div class='title'>FREE SETTINGS</div>" +
+    "<p>Device: " + d + "</p>" +
+    "<p>General: 90</p>" +
+    "<p>Red Dot: 85</p>" +
+    "<p>2x Scope: 75</p>" +
+    "<p>4x Scope: 65</p>" +
+    "<p>Free Look: 70</p>";
+}
+
+/* PREMIUM */
+function premium() {
+  let d = document.getElementById("device").value;
+  if (!d) return alert("Enter device");
+
+  let key = prompt("Enter Premium Key:");
+
+  if (key === "ROBIN_LEAKS01") {
+    document.getElementById("output").innerHTML =
+      "<div class='title'>🔥 PREMIUM SETTINGS</div>" +
+      "<p>Device: " + d + "</p>" +
+      "<p>General: 100</p>" +
+      "<p>Red Dot: 98</p>" +
+      "<p>2x Scope: 95</p>" +
+      "<p>4x Scope: 92</p>" +
+      "<p>Free Look: 88</p>";
+  } else {
+    alert("Wrong key!");
+  }
+}
+
+/* BUY KEY */
+function buyKey() {
+  window.location.href = "https://wa.me/2347050906070";
+}
+
+</script>
+
+</body>
+</html>
